@@ -565,12 +565,12 @@ export default abstract class AbstractBinPage<ModelType extends Model = any> ext
     const offset = pageNumber * limit;
 
     // Filter keys are registered by this extension (see extend.php); they only work for admins.
-    const filter: Record<string, string | undefined> = { recycleBinHidden: 'true' };
+    const filter: Record<string, string> = { recycleBinHidden: 'true' };
+    const query = this.query.trim();
 
-    if (this.getModelName() === 'post') {
-      filter.recycleBinContent = this.query.trim() || undefined;
-    } else {
-      filter.q = this.query.trim() || undefined;
+    // An empty search must be left out: an undefined value would still be sent, as a filter without value
+    if (query) {
+      filter[this.getModelName() === 'post' ? 'recycleBinContent' : 'q'] = query;
     }
 
     try {
