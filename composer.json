@@ -88,6 +88,8 @@
     },
     "require-dev": {
         "flarum/testing": "^2.0.0",
-        "flarum/phpstan": "^2.0"
+        "flarum/phpstan": "^2.0",
+        "flarum/approval": "^2.0",
+        "flarum/flags": "^2.0"
     }
 }

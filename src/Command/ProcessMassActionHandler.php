@@ -8,6 +8,7 @@ use Flarum\Discussion\Discussion;
 use Flarum\Foundation\DispatchEventsTrait;
 use Flarum\Foundation\ValidationException;
 use Flarum\Post\CommentPost;
+use Flarum\Post\Event\Saving;
 use Flarum\Post\Post;
 use Flarum\User\User;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -244,6 +245,13 @@ class ProcessMassActionHandler
 
         if ($action === 'restore') {
             $item->restore();
+
+            // Core's restore endpoint dispatches this, and some extensions only act on it
+            // (Approval announces the approval of a post hidden while pending)
+            if ($item instanceof CommentPost) {
+                $this->events->dispatch(new Saving($item, $actor, ['attributes' => ['isHidden' => false]]));
+            }
+
             $item->save();
         } else {
             $item->delete();
