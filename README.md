@@ -19,7 +19,7 @@ A [Flarum](https://flarum.org) extension to manage deleted (hidden) discussions 
 ![Settings](https://i.postimg.cc/K8MbsBVm/recycle-bin-settings.png)
 
 ## Versions
-Starting with the version `2.0.0` of this extension, it will only be compatible with `Flarum v2.*`. Latest version was developed on Flarum version `2.0.2`, and its automated tests run against MySQL, MariaDB, PostgreSQL and SQLite.
+Starting with the version `2.0.0` of this extension, it will only be compatible with `Flarum v2.*`. Latest version was developed on Flarum version `2.1.0`, and its automated tests run against MySQL, MariaDB, PostgreSQL and SQLite.
 `Flarum v1.8.*` will no longer be supported. Last version of the extension compatible with `Flarum v1.8.*` is `walsgit/recycle-bin:"0.2.3"`.
 
 ### Features
